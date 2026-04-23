@@ -2,10 +2,9 @@
 
 ## Description of the issue
 
-The `validateOptions` hook in `@payloadcms/plugin-ecommerce` performs a duplicate-check against every existing variant of the same product. It does this by calling `combo.length` / `combo.every(...)` on each sibling variant's `options` array:
+The `validateOptions` hook in `@payloadcms/plugin-ecommerce` performs a duplicate-check against every existing variant of the same product. It does this by calling `combo.length` / `combo.every(...)` on each sibling variant's `options` array (source: [`packages/plugin-ecommerce/src/collections/variants/createVariantsCollection/hooks/validateOptions.ts`](https://github.com/payloadcms/payload/blob/main/packages/plugin-ecommerce/src/collections/variants/createVariantsCollection/hooks/validateOptions.ts)):
 
 ```ts
-// packages/plugin-ecommerce/src/collections/variants/createVariantsCollection/hooks/validateOptions.ts
 const existingOptions: (number | string)[][] = []
 
 variants.forEach((variant: any) => {
@@ -34,10 +33,9 @@ This is easy to hit with:
 
 Once that state exists in the DB, it becomes impossible to ever create or update a variant for that product through Payload — every create attempt crashes validation.
 
-## Link to the code
+## Link to the code that reproduces this issue
 
-- Source (main): https://github.com/payloadcms/payload/blob/main/packages/plugin-ecommerce/src/collections/variants/createVariantsCollection/hooks/validateOptions.ts
-- Reproduction repo: https://github.com/jhb-software/payload-ecommerce-variant-options-undefined
+https://github.com/jhb-dev/payload-ecommerce-variant-options-undefined
 
 ## Reproduction Steps
 
